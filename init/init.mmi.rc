@@ -242,8 +242,11 @@ on property:vendor.hw.touch.status="dead"
     start vendor.touch-dead-sh
 
 on property:vendor.hw.touch.status="ready"
-    # Enable the zero-tap bit without changing single/double tap.
+    # Enable the firmware zero-tap (0x11) and double-tap (0x31) gestures; the
+    # node takes decimal commands. Both are reported through the dt-gesture
+    # sensor; SystemUI only wakes on double tap when the user setting is on.
     write /sys/devices/virtual/touchscreen/primary/gesture 17
+    write /sys/devices/virtual/touchscreen/primary/gesture 49
     start vendor.touch-ready-sh
 
 service vendor.mbm_spy /vendor/bin/mbm_spy
