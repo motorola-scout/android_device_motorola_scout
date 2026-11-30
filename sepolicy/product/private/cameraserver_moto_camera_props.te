@@ -1,0 +1,2 @@
+# CameraService owns the client context values consumed by the Motorola HAL.
+set_prop(cameraserver, moto_camera_client_prop)

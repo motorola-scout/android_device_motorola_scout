@@ -1,0 +1,2 @@
+# CameraService publishes the active camera client context to the vendor HAL.
+system_public_prop(moto_camera_client_prop)
