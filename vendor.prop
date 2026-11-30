@@ -48,8 +48,8 @@ bluetooth.profile.pan.panu.enabled=true
 bluetooth.profile.pbap.server.enabled=true
 bluetooth.profile.bap.broadcast.source.enabled=false
 
-# A2DP: software encoding. The MTK hardware-offload session starts but produces no audio on
-# LineageOS; the software path works (and is what the LHDC v5 encoder needs)
+# Keep software as the default until the MTK buffer reservation is tested with SBC/AAC
+# offload and the spatializer. LHDC v5 and LDAC use the software fallback.
 persist.bluetooth.a2dp_offload.disabled=true
 
 # Stock MTK dual-microphone processing for call and voice-communication capture.

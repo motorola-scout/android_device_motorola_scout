@@ -37,3 +37,6 @@ persist.sys.fuse.passthrough.enable=true
 
 # DaxService parses the current AudioDeviceBroker inventory format.
 ro.audio.useNewDeviceInventory=true
+
+# Reserve the same five controller buffers as Motorola's MTK A2DP offload start.
+persist.bluetooth.a2dp_offload.coex_buf_count=5

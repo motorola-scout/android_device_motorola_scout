@@ -52,6 +52,8 @@ blob_fixups: blob_fixups_user_type = {
         .patch_file('patches/dolby-headtracking/audio_effects.xml.patch'),
     'vendor/etc/bluetooth_audio_policy_configuration.xml': blob_fixup()
         .patch_file('patches/dolby-headtracking/bluetooth_audio_policy_configuration.xml.patch'),
+    'vendor/etc/bluetooth_offload_audio_policy_configuration.xml': blob_fixup()
+        .patch_file('patches/dolby-headtracking/bluetooth_offload_audio_policy_configuration.xml.patch'),
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .patch_file('patches/dolby-headtracking/hals.conf.patch'),
     # camera.common V2 is an unfrozen development version in source; V1 is the frozen one (as lyriq)
