@@ -4,6 +4,9 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <!-- The stock panel supports low-power doze and suspend display states. -->
+    <bool name="doze_display_state_supported">true</bool>
+    <bool name="doze_suspend_display_state_supported">true</bool>
     <!-- optical UDFPS: illuminate through Moto IDisplayPanel.setMode(HIGH_BRIGHT_FOD) -->
     <bool name="config_udfpsMotoPanelMode">true</bool>
     <bool name="config_udfpsFrameworkDimming">false</bool>
