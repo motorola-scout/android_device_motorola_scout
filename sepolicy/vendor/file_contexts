@@ -1,5 +1,6 @@
 # Motorola AIDL and HIDL HAL executables
 /vendor/bin/hw/com\.motorola\.hardware\.display\.panel-service u:object_r:hal_moto_panel_default_exec:s0
+/vendor/bin/hw/vendor\.lineage\.livedisplay-service\.scout u:object_r:hal_lineage_livedisplay_scout_exec:s0
 /vendor/bin/hw/com\.motorola\.hardware\.display\.touch-service u:object_r:hal_mottouch_default_exec:s0
 /vendor/bin/hw/motorola\.hardware\.fdr-service u:object_r:hal_fdrcontrol_default_exec:s0
 /vendor/bin/hw/motorola\.hardware\.haptic-service u:object_r:hal_mothaptic_default_exec:s0

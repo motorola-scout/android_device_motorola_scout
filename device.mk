@@ -76,6 +76,15 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
 
+# LiveDisplay probes declared HALs during system_server boot. Require the
+# non-waiting Anti-flicker lookup before shipping the vendor declaration.
+ifeq ($(shell grep -Fq 'return ServiceManager.checkService(IAntiFlicker.DESCRIPTOR + "/default");' lineage-sdk/sdk/src/java/lineageos/hardware/LineageHardwareManager.java && echo yes),)
+$(error Apply $(DEVICE_PATH)/patches/lineage-sdk/0001-LiveDisplay-harden-Anti-flicker-boot-and-wake.patch to lineage-sdk before building scout)
+endif
+
+PRODUCT_PACKAGES += \
+    vendor.lineage.livedisplay-service.scout
+
 # Graphics
 PRODUCT_PACKAGES += \
     android.hardware.memtrack-service.mediatek \

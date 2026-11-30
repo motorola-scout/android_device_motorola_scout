@@ -1,0 +1,39 @@
+From 09facc67c081db5844682ba970e7d4fdf51c67b8 Mon Sep 17 00:00:00 2001
+From: Bhupendra Sharma <BhupendraSharma-eng@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 00:05:37 +0530
+Subject: [PATCH] LiveDisplay: make Anti-flicker boot-safe and restore it on
+ wake
+
+LiveDisplay probes the optional Anti-flicker HAL during PHASE_BOOT_COMPLETED.
+Use a non-waiting lookup so a missing registration cannot stall system_server.
+
+Scout loses its hardware DC state in doze. Reapply the saved preference
+when the default display turns on.
+
+Co-Authored-By: Codex <codex@openai.com>
+---
+ .../platform/internal/display/DisplayHardwareController.java  | 3 +++
+ sdk/src/java/lineageos/hardware/LineageHardwareManager.java   | 4 ++--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/lineage/lib/main/java/org/lineageos/platform/internal/display/DisplayHardwareController.java b/lineage/lib/main/java/org/lineageos/platform/internal/display/DisplayHardwareController.java
+index 016acd3..b35f1cb 100644
+--- a/lineage/lib/main/java/org/lineageos/platform/internal/display/DisplayHardwareController.java
++++ b/lineage/lib/main/java/org/lineageos/platform/internal/display/DisplayHardwareController.java
+@@ -211,2 +211,5 @@ public class DisplayHardwareController extends LiveDisplayFeature {
+         }
++        if (isScreenOn()) {
++            updateAntiFlicker();
++        }
+     }
+diff --git a/sdk/src/java/lineageos/hardware/LineageHardwareManager.java b/sdk/src/java/lineageos/hardware/LineageHardwareManager.java
+index 9e1c894..4ebfee4 100644
+--- a/sdk/src/java/lineageos/hardware/LineageHardwareManager.java
++++ b/sdk/src/java/lineageos/hardware/LineageHardwareManager.java
+@@ -276,4 +276,4 @@ public final class LineageHardwareManager {
+             case FEATURE_ANTI_FLICKER:
+-                return ServiceManager.waitForDeclaredService(
+-                        IAntiFlicker.DESCRIPTOR + "/default");
++                // Anti-flicker is optional. LiveDisplay probes it on the system_server boot path.
++                return ServiceManager.checkService(IAntiFlicker.DESCRIPTOR + "/default");
+             case FEATURE_AUTO_CONTRAST:

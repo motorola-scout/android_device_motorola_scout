@@ -1,0 +1,11 @@
+type hal_lineage_livedisplay_scout, domain;
+type hal_lineage_livedisplay_scout_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_lineage_livedisplay_scout)
+hal_server_domain(hal_lineage_livedisplay_scout, hal_lineage_livedisplay)
+binder_use(hal_lineage_livedisplay_scout)
+
+hal_client_domain(hal_lineage_livedisplay_scout, hal_moto_panel)
+
+# panelDC is the status node labeled vendor_sysfs_graphics on scout.
+allow hal_lineage_livedisplay_scout vendor_sysfs_graphics:file { getattr open read };
