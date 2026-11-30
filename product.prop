@@ -1,0 +1,3 @@
+# Build attribution (Settings > About phone > Build number).
+# The product partition carries the build info that wins at runtime.
+ro.build.display.id=LineageOS 24.0 - Built by Bhupendra Sharma
