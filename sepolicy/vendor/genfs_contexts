@@ -24,5 +24,21 @@ genfscon sysfs /firmware/devicetree/base/chosen/mmi,panel_name u:object_r:scout_
 genfscon sysfs /devices/platform/smart_battery/power_supply/battery/manufacturing_date u:object_r:scout_battery_manufacturing_date:s0
 genfscon sysfs /devices/platform/soc/1cc04000.spmi/spmi-0/0-04/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/smart_battery/power_supply/battery/wakeup u:object_r:sysfs_wakeup:s0
+# The suspend service reads the attributes below via /sys/class/wakeup. Label
+# the stable device paths rather than the boot-dependent wakeupN class links.
+genfscon sysfs /devices/platform/soc/1cc04000.spmi/spmi-0/0-06/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/mdp/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/1cc04000.spmi/spmi-0/0-09/mt6685-rtc/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11e00000.i2c/i2c-3/3-0055/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11e00000.i2c/i2c-3/3-006b/power_supply/cp-master/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11e00000.i2c/i2c-3/3-006c/power_supply/cp-slave/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/11280000.i2c:mt6375@34:tcpc/tcpc/type_c_port0/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11c22000.i2c/i2c-2/2-0010/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11c23000.i2c/i2c-4/4-0010/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11e03000.i2c/i2c-8/8-0020/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11013000.spi3/spi_master/spi3/spi3.1/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11011000.spi1/spi_master/spi1/spi1.0/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/mmi_pehv/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/smart_battery/wakeup u:object_r:sysfs_wakeup:s0
 genfscon proc /sys/vm/dirty_background_bytes u:object_r:proc_dirty:s0
 genfscon sysfs /devices/virtual/input u:object_r:sysfs_input:s0
