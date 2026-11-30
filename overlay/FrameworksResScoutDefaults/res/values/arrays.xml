@@ -4,6 +4,19 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <!-- Stock haptic patterns from MotoFrameworkResOverlayDeviceConfigScout. -->
+    <integer-array name="config_clockTickVibePattern">
+        <item>0</item>
+        <item>13</item>
+    </integer-array>
+    <integer-array name="config_longPressVibePattern">
+        <item>0</item>
+        <item>75</item>
+    </integer-array>
+    <integer-array name="config_virtualKeyVibePattern">
+        <item>0</item>
+        <item>45</item>
+    </integer-array>
     <!-- Auto-brightness curve and panel calibration, from the stock
          MotoFrameworkResOverlayDeviceConfigScout overlay (A171VCH.41-15). -->
     <integer-array name="config_autoBrightnessLevels">
