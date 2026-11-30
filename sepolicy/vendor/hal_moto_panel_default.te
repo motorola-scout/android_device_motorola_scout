@@ -11,6 +11,8 @@ hal_attribute_service(hal_moto_panel, hal_moto_panel_aidl_service)
 
 # SystemUI (platform_app) drives FOD illumination for the optical UDFPS
 hal_client_domain(platform_app, hal_moto_panel)
+# LiveDisplay Anti-flicker calls setDcMode.
+hal_client_domain(hal_lineage_livedisplay_scout, hal_moto_panel)
 allow hal_moto_panel_client hal_moto_panel_aidl_service:service_manager find;
 binder_call(hal_moto_panel_client, hal_moto_panel_server)
 

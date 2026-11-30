@@ -5,10 +5,8 @@ init_daemon_domain(hal_lineage_livedisplay_scout)
 hal_server_domain(hal_lineage_livedisplay_scout, hal_lineage_livedisplay)
 binder_use(hal_lineage_livedisplay_scout)
 
-# Call the Motorola panel HAL (setDcMode). Use the concrete types: the
-# hal_moto_panel attributes are declared in a file compiled after this one.
-binder_call(hal_lineage_livedisplay_scout, hal_moto_panel_default)
-allow hal_lineage_livedisplay_scout hal_moto_panel_aidl_service:service_manager find;
+# Panel HAL client access (setDcMode) is granted in hal_moto_panel_default.te,
+# where the hal_moto_panel attributes are declared.
 
 # panelDC is the status node labeled vendor_sysfs_graphics on scout.
 allow hal_lineage_livedisplay_scout vendor_sysfs_graphics:file { getattr open read };
