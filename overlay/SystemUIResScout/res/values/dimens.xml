@@ -4,10 +4,18 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- keep status bar content clear of the 105 px rounded corners -->
-    <dimen name="rounded_corner_content_padding">48px</dimen>
     <dimen name="display_cutout_margin_consumption">0px</dimen>
     <!-- UDFPS icon size is configured in microns; display pixel pitch is microns per pixel.
          25,400 microns per inch / 445.8 dpi (the panel's measured average) = 57.0. -->
     <item name="pixel_pitch" format="float" type="dimen">57.0</item>
+    <!-- Status bar content sized for the stock 128 px status bar (tuned on device) -->
+    <dimen name="rounded_corner_content_padding">35px</dimen>
+    <dimen name="status_bar_clock_size">17sp</dimen>
+    <dimen name="status_bar_icon_drawing_size">19dp</dimen>
+    <dimen name="status_bar_icon_container_height">26sp</dimen>
+    <dimen name="status_bar_bindable_icon_size">24sp</dimen>
+    <dimen name="status_bar_mobile_signal_size_updated">14sp</dimen>
+    <dimen name="status_bar_mobile_container_height_updated">14sp</dimen>
+    <dimen name="status_bar_wifi_signal_height_updated">14sp</dimen>
+    <dimen name="status_bar_mobile_type_size_updated">14sp</dimen>
 </resources>
