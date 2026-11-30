@@ -7,4 +7,7 @@
     <!-- keep status bar content clear of the 105 px rounded corners -->
     <dimen name="rounded_corner_content_padding">48px</dimen>
     <dimen name="display_cutout_margin_consumption">0px</dimen>
+    <!-- UDFPS icon size is configured in microns; display pixel pitch is microns per pixel.
+         25,400 microns per inch / 445.8 dpi (the panel's measured average) = 57.0. -->
+    <item name="pixel_pitch" format="float" type="dimen">57.0</item>
 </resources>
