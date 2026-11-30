@@ -4,6 +4,13 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <!-- Stock panel brightness calibration (MotoFrameworkResOverlayDeviceConfigScout). -->
+    <item name="config_screenBrightnessDimFloat" type="dimen" format="float">0.0334049</item>
+    <item name="config_screenBrightnessDozeFloat" type="dimen" format="float">0.5</item>
+    <item name="config_screenBrightnessSettingDefaultFloat" type="dimen" format="float">0.38189</item>
+    <item name="config_screenBrightnessSettingMinimumFloat" type="dimen" format="float">0.0334049</item>
+    <item name="config_screenBrightnessThrottleDefaultNits" type="dimen" format="float">1400</item>
+    <item name="config_screenBrightnessThrottleDefaultNitsCli" type="dimen" format="float">1400</item>
     <!-- stock (MotoFrameworkResOverlayDeviceConfigScout): physical corner radius of the panel -->
     <dimen name="rounded_corner_radius">105px</dimen>
     <dimen name="rounded_corner_radius_top">105px</dimen>
