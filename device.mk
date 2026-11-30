@@ -246,6 +246,10 @@ PRODUCT_PACKAGES += \
     wpa_supplicant.conf \
     wlan_assistant
 
+# Moto gestures (chop-chop torch, flip to mute, lift to silence, pocket)
+PRODUCT_PACKAGES += \
+    MotoActions
+
 # Inherit the proprietary files
 # Dolby Atmos DAX3
 PRODUCT_PACKAGES += \
