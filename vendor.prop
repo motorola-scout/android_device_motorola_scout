@@ -76,3 +76,9 @@ ro.audio.spatializer_enabled=true
 # Keep stereo music on the regular stereo A2DP mixer so Dolby DAP processes it in stereo (0x3)
 # rather than moving onto a 7.1 float (0x63F) Spatializer mixer, which crashes libswdap.so.
 ro.audio.stereo_spatialization_enabled=false
+
+# Camera: interim workaround. The ultra-wide streaming distortion-correction
+# plugin (ArcSoft, MOT_PREVIEW_DC) fails every preview frame with
+# MERR_INVALID_PARAM on this build and leaves the preview green. Captures use
+# a separate DC path and stay corrected. Remove once the root cause is fixed.
+vendor.debug.camera.dc.preview.enable=0
