@@ -82,3 +82,7 @@ ro.audio.stereo_spatialization_enabled=false
 # MERR_INVALID_PARAM on this build and leaves the preview green. Captures use
 # a separate DC path and stay corrected. Remove once the root cause is fixed.
 vendor.debug.camera.dc.preview.enable=0
+
+# Display: stock default colour mode is the Motorola/MediaTek calibrated vendor
+# mode 300 (PQ engine on the native panel gamut), as in stock vendor/build.prop.
+persist.sys.sf.native_mode=300

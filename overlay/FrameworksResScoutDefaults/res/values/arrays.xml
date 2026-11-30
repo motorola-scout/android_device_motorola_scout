@@ -73,4 +73,11 @@
         <item>252</item>
         <item>255</item>
     </integer-array>
+    <!-- Colour modes offered in Settings > Display > Colours, as on stock:
+         natural, boosted and the calibrated vendor mode 300 (default). -->
+    <integer-array name="config_availableColorModes">
+        <item>0</item>
+        <item>1</item>
+        <item>300</item>
+    </integer-array>
 </resources>
