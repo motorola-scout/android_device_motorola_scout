@@ -1,0 +1,4 @@
+# Motorola audio check-in status written by the audio HAL (labels as on stock).
+vendor_internal_prop(vendor_mot_audio_checkin_prop)
+set_prop(hal_audio_default, vendor_mot_audio_checkin_prop)
+get_prop(hardware_status, vendor_mot_audio_checkin_prop)

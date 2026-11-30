@@ -56,3 +56,5 @@ vendor.mot_ota_tuning.valid u:object_r:vendor_mot_ota_tuning_valid:s0 exact stri
 # Stock labels: readable by apps (Moto Camera reads these; vendor_default_prop is not)
 persist.vendor.camera.expose.aux     u:object_r:vendor_mot_camera_aux_prop:s0
 persist.vendor.camera.physical.num   u:object_r:vendor_mot_camera_aux_prop:s0
+persist.vendor.mot_audio.speaker_status  u:object_r:vendor_mot_audio_checkin_prop:s0
+persist.vendor.mot_audio.receiver_status u:object_r:vendor_mot_audio_checkin_prop:s0
