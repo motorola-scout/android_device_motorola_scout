@@ -9,4 +9,8 @@
          camera protection drawable (88 px, top margin 8 px, top|center_horizontal) -->
     <string name="config_mainBuiltInDisplayCutout" translatable="false">M-2,8 L2,8 A42,42 0,0 1,44,50 L44,54 A42,42 0,0 1,2,96 L-2,96 A42,42 0,0 1,-44,54 L-44,50 A42,42 0,0 1,-2,8 Z</string>
     <string name="config_mainBuiltInDisplayCutoutRectApproximation" translatable="false">M-44,0 H44 V96 H-44 Z</string>
+    <!-- IWLAN network registration service. Stock binds MediaTek's service from
+         mtk-telephony-common; AOSP telephony needs it configured explicitly. -->
+    <string name="config_wlan_network_service_package" translatable="false">com.mediatek.telephony</string>
+    <string name="config_wlan_network_service_class" translatable="false">com.mediatek.telephony.IWlanNetworkService</string>
 </resources>
