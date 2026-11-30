@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<displayConfiguration>
+    <name>Motorola Edge 60 Fusion scout internal display</name>
+    <!--
+         This is the backlight-to-nits curve represented by the stock Moto
+         config_screenBrightnessNits/config_screenBrightnessBacklight arrays.
+         The values below are the normalized backlight values reported by
+         dumpsys display; system brightness is derived from this curve.
+    -->
+    <screenBrightnessMap>
+        <point><value>0.02362205</value><nits>3.0</nits></point>
+        <point><value>0.10236221</value><nits>10.0</nits></point>
+        <point><value>0.13385826</value><nits>16.0</nits></point>
+        <point><value>0.18897638</value><nits>32.0</nits></point>
+        <point><value>0.27165353</value><nits>64.0</nits></point>
+        <point><value>0.31102362</value><nits>82.0</nits></point>
+        <point><value>0.32283464</value><nits>90.0</nits></point>
+        <point><value>0.35039371</value><nits>105.0</nits></point>
+        <point><value>0.45275590</value><nits>192.0</nits></point>
+        <point><value>0.64173228</value><nits>412.0</nits></point>
+        <point><value>0.70078707</value><nits>500.0</nits></point>
+        <point><value>0.81889766</value><nits>700.0</nits></point>
+        <point><value>0.87007874</value><nits>800.0</nits></point>
+        <point><value>0.98818900</value><nits>1400.0</nits></point>
+        <point><value>1.0</value><nits>1850.0</nits></point>
+    </screenBrightnessMap>
+    <screenBrightnessDefault>0.39763778</screenBrightnessDefault>
+
+    <!--
+         Stock separates its 500 nit non-HBM range from extra brightness.
+         Gate that range at 10 klux, with the stock 30 minute / 24 hour quota.
+         At transitionPoint, the normalized backlight curve is 500 nits.
+    -->
+    <highBrightnessMode enabled="true">
+        <transitionPoint>0.70078707</transitionPoint>
+        <minimumLux>10000</minimumLux>
+        <timing>
+            <timeWindowSecs>86400</timeWindowSecs>
+            <timeMaxSecs>1800</timeMaxSecs>
+            <timeMinSecs>60</timeMinSecs>
+        </timing>
+        <allowInLowPowerMode>false</allowInLowPowerMode>
+    </highBrightnessMode>
+
+    <!--
+         Keep HDR highlights at a 500 nit peak in low ambient light, consistent
+         with HWC desiredMaxLuminance. In bright ambient light the normal HBM
+         gate may raise the display brightness ceiling along the stock curve.
+    -->
+    <hdrBrightnessConfig>
+        <brightnessMap>
+            <point><first>0.0</first><second>0.689796</second></point>
+            <point><first>10000.0</first><second>1.0</second></point>
+        </brightnessMap>
+        <brightnessIncreaseDebounceMillis>1000</brightnessIncreaseDebounceMillis>
+        <brightnessDecreaseDebounceMillis>1000</brightnessDecreaseDebounceMillis>
+        <screenBrightnessRampIncrease>0.7</screenBrightnessRampIncrease>
+        <screenBrightnessRampDecrease>0.7</screenBrightnessRampDecrease>
+        <allowInLowPowerMode>false</allowInLowPowerMode>
+        <sdrHdrRatioMap>
+            <point><first>1.0</first><second>5.4</second></point>
+            <point><first>92.0</first><second>5.4348</second></point>
+            <point><first>500.0</first><second>1.0</second></point>
+        </sdrHdrRatioMap>
+    </hdrBrightnessConfig>
+
+    <!-- Retain the current framework brightness ramp behavior. -->
+    <screenBrightnessRampFastDecrease>0.70472443</screenBrightnessRampFastDecrease>
+    <screenBrightnessRampFastIncrease>0.70472443</screenBrightnessRampFastIncrease>
+    <screenBrightnessRampSlowDecrease>0.23228346</screenBrightnessRampSlowDecrease>
+    <screenBrightnessRampSlowIncrease>0.23228346</screenBrightnessRampSlowIncrease>
+</displayConfiguration>
