@@ -12,6 +12,8 @@
          dumpsys display; system brightness is derived from this curve.
     -->
     <screenBrightnessMap>
+        <!-- Android requires the map to start at the minimum backlight (0.0). -->
+        <point><value>0.0</value><nits>2.0</nits></point>
         <point><value>0.02362205</value><nits>3.0</nits></point>
         <point><value>0.10236221</value><nits>10.0</nits></point>
         <point><value>0.13385826</value><nits>16.0</nits></point>
