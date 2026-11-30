@@ -26,6 +26,12 @@ dalvik.vm.minidebuginfo=true
 dalvik.vm.useartservice=true
 dalvik.vm.usejit=true
 
+# Stock audio behavior: follow device rotation and compensate for capture-path latency.
+ro.audio.monitorRotation=true
+audio.record.delay=200
+vendor.audio.parser.ip.buffer.size=262144
+vendor.audio.snd_card.open.retries=50
+
 # FUSE
 persist.sys.fuse.passthrough.enable=true
 

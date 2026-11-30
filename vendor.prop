@@ -52,6 +52,13 @@ bluetooth.profile.bap.broadcast.source.enabled=false
 # LineageOS; the software path works (and is what the LHDC v5 encoder needs)
 persist.bluetooth.a2dp_offload.disabled=true
 
+# Stock MTK dual-microphone processing for call and voice-communication capture.
+persist.vendor.audio.dualmic.config=endfire
+persist.vendor.audio.fluence.voicecall=true
+persist.vendor.audio.fluence.voicecomm=true
+persist.vendor.audio.fluence.voicerec=false
+persist.vendor.audio.fluence.speaker=false
+
 # Display refresh policy (stock values from its system build.prop): drop to a lower rate when
 # idle / after touch, pick the rate from content, and let apps/video render at divisors
 # of the panel rate (120/90/60 Hz modes; render rates down to 20 Hz)
