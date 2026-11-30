@@ -10,8 +10,8 @@
     <item name="pixel_pitch" format="float" type="dimen">57.0</item>
     <!-- Status bar content sized for the stock 128 px status bar (tuned on device) -->
     <dimen name="rounded_corner_content_padding">35px</dimen>
-    <dimen name="status_bar_clock_size">17sp</dimen>
-    <dimen name="status_bar_icon_drawing_size">19dp</dimen>
+    <dimen name="status_bar_clock_size">16sp</dimen>
+    <dimen name="status_bar_icon_drawing_size">17dp</dimen>
     <dimen name="status_bar_icon_container_height">26sp</dimen>
     <dimen name="status_bar_bindable_icon_size">24sp</dimen>
     <dimen name="status_bar_mobile_signal_size_updated">14sp</dimen>
