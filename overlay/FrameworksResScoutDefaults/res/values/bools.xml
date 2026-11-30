@@ -7,6 +7,7 @@
     <bool name="config_showNavigationBar">true</bool>
     <bool name="config_screen_off_udfps_enabled">true</bool>
     <bool name="config_supportDoubleTapWake">true</bool>
+    <bool name="config_automatic_brightness_available">true</bool>
     <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
     <bool name="config_dozeAlwaysOnEnabled">false</bool>
 </resources>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Auto-brightness curve and panel calibration, from the stock
+         MotoFrameworkResOverlayDeviceConfigScout overlay (A171VCH.41-15). -->
+    <integer-array name="config_autoBrightnessLevels">
+        <item>2</item>
+        <item>4</item>
+        <item>10</item>
+        <item>20</item>
+        <item>40</item>
+        <item>100</item>
+        <item>325</item>
+        <item>1250</item>
+        <item>3500</item>
+        <item>5000</item>
+        <item>10000</item>
+        <item>30000</item>
+        <item>100000</item>
+        <item>200000</item>
+    </integer-array>
+    <integer-array name="config_autoBrightnessDisplayValuesNits">
+        <item>3</item>
+        <item>10</item>
+        <item>16</item>
+        <item>32</item>
+        <item>64</item>
+        <item>82</item>
+        <item>90</item>
+        <item>105</item>
+        <item>192</item>
+        <item>412</item>
+        <item>500</item>
+        <item>700</item>
+        <item>800</item>
+        <item>1400</item>
+        <item>1850</item>
+    </integer-array>
+    <integer-array name="config_screenBrightnessNits">
+        <item>3</item>
+        <item>10</item>
+        <item>16</item>
+        <item>32</item>
+        <item>64</item>
+        <item>82</item>
+        <item>90</item>
+        <item>105</item>
+        <item>192</item>
+        <item>412</item>
+        <item>500</item>
+        <item>700</item>
+        <item>800</item>
+        <item>1400</item>
+        <item>1850</item>
+    </integer-array>
+    <integer-array name="config_screenBrightnessBacklight">
+        <item>7</item>
+        <item>27</item>
+        <item>35</item>
+        <item>49</item>
+        <item>70</item>
+        <item>80</item>
+        <item>83</item>
+        <item>90</item>
+        <item>116</item>
+        <item>164</item>
+        <item>179</item>
+        <item>209</item>
+        <item>222</item>
+        <item>252</item>
+        <item>255</item>
+    </integer-array>
+</resources>
