@@ -1,0 +1,4 @@
+# Dolby DAX on/off state written by com.dolby.daxservice (platform_app), as on stock.
+system_internal_prop(mot_audio_dolby_prop)
+set_prop(platform_app, mot_audio_dolby_prop)
+get_prop(audioserver, mot_audio_dolby_prop)

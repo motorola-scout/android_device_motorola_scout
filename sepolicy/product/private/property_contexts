@@ -14,3 +14,6 @@ camera.mot.is.client.foreground u:object_r:exported_system_prop:s0 exact string
 camera.mot.apps.value u:object_r:moto_camera_client_prop:s0 exact string
 camera.mot.apps.activity.value u:object_r:moto_camera_client_prop:s0 exact string
 camera.mot.is.logical.request u:object_r:exported_system_prop:s0 exact string
+
+# Dolby DAX state (stock: system_ext private mot_audio_dolby_prop)
+persist.audio.dolby.            u:object_r:mot_audio_dolby_prop:s0
