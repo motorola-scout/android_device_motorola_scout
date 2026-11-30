@@ -1,0 +1,2 @@
+# Motorola's camera feature policy reads the framework's camera client state.
+get_prop(mtk_hal_camera, exported_system_prop)
