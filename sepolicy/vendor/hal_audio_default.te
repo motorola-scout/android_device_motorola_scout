@@ -1,7 +1,11 @@
 type persist_smartpacali_data_file, file_type, data_file_type;
 type sysfs_aw_cali_re, fs_type, sysfs_type;
+type mtk_usb_offload_device, dev_type;
 
 allow hal_audio_default persist_data_file:dir search;
 allow hal_audio_default persist_smartpacali_data_file:dir search;
 allow hal_audio_default persist_smartpacali_data_file:file { getattr open read };
 allow hal_audio_default sysfs_aw_cali_re:file { open write };
+
+# The MediaTek HAL reads the USB offload driver when a USB audio device connects.
+allow hal_audio_default mtk_usb_offload_device:chr_file { getattr ioctl lock open read watch watch_reads };

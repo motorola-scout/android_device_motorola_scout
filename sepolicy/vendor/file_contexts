@@ -17,6 +17,7 @@
 /vendor/bin/hw/vendor\.dolby\.dms\.service u:object_r:hal_aidl_dms_default_exec:s0
 /vendor/bin/hw/vendor\.dolby\.media\.c2@1\.0-service u:object_r:mediacodec_exec:s0
 /vendor/bin/hw/vendor\.zuialarm\.hardware\.alarm-service u:object_r:hal_alarm_zui_default_exec:s0
+/dev/mtk_usb_offload u:object_r:mtk_usb_offload_device:s0
 
 # Extraction destinations for renamed stock binaries
 /vendor/bin/hw/android\.hardware\.thermal-service\.mediatek-stock u:object_r:hal_thermal_default_exec:s0
