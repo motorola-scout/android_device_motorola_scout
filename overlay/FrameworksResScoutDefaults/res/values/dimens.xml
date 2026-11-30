@@ -8,9 +8,12 @@
     <dimen name="rounded_corner_radius">105px</dimen>
     <dimen name="rounded_corner_radius_top">105px</dimen>
     <dimen name="rounded_corner_radius_bottom">105px</dimen>
-    <!-- status bar clears the 88 px front camera protection area (stock Moto SystemUI geometry) -->
-    <dimen name="status_bar_height_portrait">96px</dimen>
-    <dimen name="status_bar_height_default">96px</dimen>
-    <dimen name="status_bar_height_landscape">24dp</dimen>
+    <!-- Status bar and cutout protection as on stock (product overlay
+         framework-res__scout_g_sys__auto_generated_rro_product): 128 px keeps
+         content clear of the punch-hole camera. -->
+    <dimen name="status_bar_height_portrait">128px</dimen>
+    <dimen name="status_bar_height_default">128px</dimen>
+    <dimen name="status_bar_height_landscape">28dp</dimen>
+    <dimen name="status_bar_padding_top_portrait">8px</dimen>
     <dimen name="quick_qs_offset_height">48dp</dimen>
 </resources>
