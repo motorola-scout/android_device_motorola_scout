@@ -271,7 +271,3 @@ include $(DEVICE_PATH)/gapps.mk
 endif
 
 $(call inherit-product, vendor/motorola/scout/scout-vendor.mk)
-
-# Build attribution (Settings > About phone > Build number)
-PRODUCT_SYSTEM_PROPERTIES += \
-    ro.build.display.id=$(BUILD_ID) - Built by Bhupendra Sharma

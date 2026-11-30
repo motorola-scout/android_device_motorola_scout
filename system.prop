@@ -31,3 +31,6 @@ persist.sys.fuse.passthrough.enable=true
 
 # DaxService parses the current AudioDeviceBroker inventory format.
 ro.audio.useNewDeviceInventory=true
+
+# Build attribution (Settings > About phone > Build number)
+ro.build.display.id=LineageOS 24.0 - Built by Bhupendra Sharma
