@@ -8,3 +8,16 @@ soong_namespace {
     imports: [
     ],
 }
+
+// Motorola check-in API classes that stock ships in framework.jar. The stock
+// moto-checkin.jar (Dolby UI) needs them; these are inert, telemetry-free stubs.
+java_library {
+    name: "moto-checkin-compat",
+    installable: true,
+    system_ext_specific: true,
+    srcs: ["checkin/src/**/*.java"],
+    platform_apis: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}

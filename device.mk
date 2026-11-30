@@ -248,6 +248,9 @@ PRODUCT_PACKAGES += \
 
 # Inherit the proprietary files
 # Dolby Atmos DAX3
+PRODUCT_PACKAGES += \
+    moto-checkin-compat
+
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/dolby/permissions/com.motorola.frameworks.core.addon.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.motorola.frameworks.core.addon.xml \
     $(DEVICE_PATH)/dolby/permissions/moto-checkin.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/moto-checkin.xml \

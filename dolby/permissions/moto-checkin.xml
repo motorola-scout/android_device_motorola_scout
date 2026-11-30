@@ -4,5 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <permissions>
-    <library name="moto-checkin" file="/system_ext/framework/moto-checkin.jar" />
+    <library name="moto-checkin-compat" file="/system_ext/framework/moto-checkin-compat.jar" />
+    <library name="moto-checkin" file="/system_ext/framework/moto-checkin.jar"
+        dependency="moto-checkin-compat" />
 </permissions>
