@@ -204,6 +204,7 @@ PRODUCT_PACKAGES += \
     ApertureResScout \
     FrameworksResScoutDefaults \
     SettingsResScout \
+    SettingsProviderResScout \
     SystemUIResScout
 
 # Permissions (MTK telephony priv-apps in system_ext)
