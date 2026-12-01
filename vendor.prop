@@ -84,10 +84,9 @@ ro.audio.spatializer_enabled=true
 # rather than moving onto a 7.1 float (0x63F) Spatializer mixer, which crashes libswdap.so.
 ro.audio.stereo_spatialization_enabled=false
 
-# Camera: interim workaround. The ultra-wide streaming distortion-correction
-# plugin (ArcSoft, MOT_PREVIEW_DC) fails every preview frame with
-# MERR_INVALID_PARAM on this build and leaves the preview green. Captures use
-# a separate DC path and stay corrected. Remove once the root cause is fixed.
+# The ultra-wide streaming DC plugin (MOT_PREVIEW_DC) returns error 2 and
+# can leave the live view green. Still capture uses a separate DC path.
+# Keep streaming DC off until its buffer and calibration inputs are verified.
 vendor.debug.camera.dc.preview.enable=0
 
 # Display: stock default colour mode is the Motorola/MediaTek calibrated vendor
