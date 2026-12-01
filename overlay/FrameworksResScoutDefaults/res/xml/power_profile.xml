@@ -1,9 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <device name="Android">
-    <!-- Based on in/FrameworkResOverlay.apk. Component values are stock defaults. -->
+    <!-- Based on the stock vendor profile. Screen-on and radio scan/call currents
+         are from the stock Scout product profile, in mA. -->
     <item name="ambient.on.display0">0.1</item>
-    <item name="screen.on.display0">0.1</item>
-    <item name="screen.full.display0">0.1</item>
+    <item name="screen.on.display0">99.06</item>
+    <item name="screen.full.display0">277.13</item>
     <item name="bluetooth.active">0.1</item>
     <item name="bluetooth.on">0.1</item>
     <item name="wifi.on">0.1</item>
@@ -14,8 +15,8 @@
     <item name="camera.flashlight">0.1</item>
     <item name="camera.avg">0.1</item>
     <item name="gps.on">0.1</item>
-    <item name="radio.active">0.1</item>
-    <item name="radio.scanning">0.1</item>
+    <item name="radio.active">202.99</item>
+    <item name="radio.scanning">32.8</item>
     <array name="radio.on">
         <value>0.2</value>
         <value>0.1</value>
@@ -68,6 +69,7 @@
         <value>.2</value>
         <value>2</value>
     </array>
+    <!-- Stock does not supply modem controller currents for these states. -->
     <modem>
         <sleep>0</sleep>
         <idle>0</idle>
