@@ -216,7 +216,8 @@ PRODUCT_PACKAGES += \
     FrameworksResScoutDefaults \
     SettingsResScout \
     SettingsProviderResScout \
-    SystemUIResScout
+    SystemUIResScout \
+    WifiResScout
 
 # Permissions (MTK telephony priv-apps in system_ext)
 PRODUCT_PACKAGES += \

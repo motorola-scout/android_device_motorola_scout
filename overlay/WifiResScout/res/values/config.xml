@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- A171VCH.41-15 advertises 6 GHz for clients and excludes it from SoftAP. -->
+    <bool name="config_wifiSoftap6ghzSupported">false</bool>
+
+    <!-- Match Scout's stock policy for radio-level link statistics. -->
+    <bool name="config_wifiLinkLayerAllRadiosStatsAggregationEnabled">false</bool>
+</resources>
