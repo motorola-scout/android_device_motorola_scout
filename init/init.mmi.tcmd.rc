@@ -264,9 +264,6 @@ on property:ro.vendor.build.motfactory=1
     chown system system /proc/mtk_battery_cmd/current_cmd
     chmod 0664 /proc/mtk_battery_cmd/current_cmd
 
-on property:ro.vendor.build.motfactory=1 && property:ro.bootmode=mot-factory
-    setprop service.adb.root 1
-
 on property:vendor.boot_completed=1
     setprop ro.vendor.boot.hwrev                ${ro.boot.hwrev}
     setprop ro.vendor.carrier                   ${ro.carrier}

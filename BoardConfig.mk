@@ -143,7 +143,8 @@ TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
 # Reserved space for Lineage additions in dynamic partitions
 -include vendor/lineage/config/BoardConfigReservedSize.mk
 
-# Verified Boot (AVB) - test keys; ignored while the bootloader is unlocked
+# AVB metadata uses AOSP test keys. Keep the existing hashtree setting for
+# this OTA migration until dm-verity is qualified on both Scout slots.
 BOARD_AVB_ENABLE := true
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --set_hashtree_disabled_flag
 BOARD_AVB_ALGORITHM := SHA256_RSA2048
