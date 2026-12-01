@@ -40,6 +40,8 @@ ro.audio.useNewDeviceInventory=true
 
 # Reserve the same five controller buffers as Motorola's MTK A2DP offload start.
 persist.bluetooth.a2dp_offload.coex_buf_count=5
+# Preserve the stereo software A2DP spatializer and Dolby head tracking on headphones.
+bluetooth.a2dp_offload.speakers_only=true
 
 # AOSP spatializer prediction. The stereo Dolby forwarder uses raw type-37 pose.
 audio.spatializer.prediction_duration_ms=240

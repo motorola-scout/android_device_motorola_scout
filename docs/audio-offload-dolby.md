@@ -1,5 +1,28 @@
 # Scout audio bring-up
 
+## A2DP speaker offload
+
+Scout enables hardware A2DP with the stock SBC/AAC policy and five MediaTek
+controller buffers. Apply the matching Bluetooth and frameworks/base patches
+with this device change. They keep the encoder session and AudioPolicy route
+on the software Bluetooth module for headphones and peers with an unknown
+Bluetooth device class. Peers identifying as a loudspeaker can use the
+primary hardware route when the negotiated codec is eligible. LHDC and
+LDAC select software through the existing codec allowlist.
+
+Regenerate the mixed Bluetooth policy with the existing extraction fixup or
+apply the matching patch to the checked-in vendor XML. Verify that
+`bluetooth_offload_audio_policy_configuration.xml` contains
+`spatializer a2dp output` before building.
+
+Keep Dolby head tracking and the Bluetooth spatializer on the software route
+while their behavior on the primary output is unverified. Developer options
+still provides the global **Disable Bluetooth A2DP hardware offload** switch.
+An upgrade can retain the previous persistent setting. Turn the switch off
+and restart the phone after installing a build with both companion patches.
+
+## Earlier bring-up investigation
+
 Scout XT2503-2 is running LineageOS 24.0. The extracted and live vendor build identifies as `motorola/scout_g_sys/scout:17/A171VCH.41-15/ef707c-3e9297:user/release-keys`. The board first API level is 34, and the stock vendor SELinux compatibility policy uses the 34.0 mapping. The Bluetooth audio interface actually on the phone is AIDL v3.
 
 ## Results
