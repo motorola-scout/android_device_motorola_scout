@@ -111,6 +111,10 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/compat_framework_overrides.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/appcompat/compat_framework_overrides.xml \
     $(DEVICE_PATH)/configs/displayconfig/display_port_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_port_0.xml
 
+# Touchscreen
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/idc/fts_ts.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/fts_ts.idc
+
 PRODUCT_PACKAGES += \
     fstab.mt6878 \
     init.aee.rc \
