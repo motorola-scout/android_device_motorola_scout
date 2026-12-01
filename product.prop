@@ -1,3 +1,6 @@
 # Build attribution (Settings > About phone > Build number).
 # The product partition carries the build info that wins at runtime.
 ro.build.display.id=LineageOS 24.0 - Built by Bhupendra Sharma
+
+# OTA updates: the Updater app reads this JSON (generated per release; builds are hosted on SourceForge)
+lineage.updater.uri=https://raw.githubusercontent.com/motorola-scout/ota/main/scout.json
