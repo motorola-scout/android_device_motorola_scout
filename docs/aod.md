@@ -43,3 +43,11 @@ Fallback (option 2): lay out the AOSP AOD inside the panel's top window (top-anc
 no bottom indication area), as Moto does.
 
 Workaround meanwhile: use a small/top-anchored lock screen clock.
+
+## Power while AOD shows (measured 2026-12-01)
+In `DOZE`, SystemUI's DreamService holds `DOZE_WAKE_LOCK 'dream:doze'` for the whole AOD
+period (AOSP design: in DOZE the CPU is expected to keep updating the frame). The display
+suspend blocker is released, but this wakelock alone keeps the SoC out of suspend
+(suspend_stats success stayed 0). Deep sleep with AOD therefore requires `DOZE_SUSPEND`, which
+depends on the panel AOD-window fix above. Until then AOD costs standby power; with AOD off the
+phone suspends normally.
