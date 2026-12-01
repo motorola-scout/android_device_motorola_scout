@@ -212,6 +212,7 @@ PRODUCT_PACKAGES += \
 # Overlays (device framework defaults: navigation bar, 120 Hz peak refresh)
 PRODUCT_PACKAGES += \
     ApertureResScout \
+    CarrierConfigResScout \
     FrameworksResScoutDefaults \
     SettingsResScout \
     SettingsProviderResScout \
