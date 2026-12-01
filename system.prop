@@ -40,3 +40,8 @@ ro.audio.useNewDeviceInventory=true
 
 # Reserve the same five controller buffers as Motorola's MTK A2DP offload start.
 persist.bluetooth.a2dp_offload.coex_buf_count=5
+
+# Head tracking (Moto Buds+ and other BT head trackers): predict head pose
+# 240 ms ahead to cover A2DP output latency (AOSP default 120 ms felt laggy).
+# Tuned by ear on AAC and LHDC.
+audio.spatializer.prediction_duration_ms=240
