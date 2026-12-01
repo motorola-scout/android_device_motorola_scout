@@ -51,3 +51,8 @@ suspend blocker is released, but this wakelock alone keeps the SoC out of suspen
 (suspend_stats success stayed 0). Deep sleep with AOD therefore requires `DOZE_SUSPEND`, which
 depends on the panel AOD-window fix above. Until then AOD costs standby power; with AOD off the
 phone suspends normally.
+
+## DOZE_SUSPEND retest (2026-12-01, owner-observed)
+Forced `DOZE_SUSPEND` again on the current build: display/composer reached `DozeSuspend` and
+the SoC suspended (suspend_stats success 0 -> 16), but the AOD image disappeared again. Parked
+together with the AOD window fix above; the owner rarely uses AOD, so the release ships DOZE.
