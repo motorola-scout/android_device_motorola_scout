@@ -32,7 +32,7 @@ cc_binary {
     name: "android.hardware.media.c2@1.2-mediatek-64b",
     defaults: ["scout_codec2_service_defaults"],
     compile_multilib: "64",
-    shared_libs: ["libcodec2_mtk_c2store"],
+    shared_libs: ["//vendor/motorola/scout:libcodec2_mtk_c2store"],
     cflags: [
         "-DSCOUT_C2_LOG_TAG=\"android.hardware.media.c2@1.2-mediatek\"",
         "-DSCOUT_C2_STORE_HEADER=<codec2/hidl/1.2/ComponentStore.h>",
@@ -49,7 +49,7 @@ cc_binary {
     name: "vendor.dolby.media.c2@1.0-service",
     defaults: ["scout_codec2_service_defaults"],
     compile_multilib: "64",
-    shared_libs: ["libcodec2_store_dolby"],
+    shared_libs: ["//vendor/motorola/scout:libcodec2_store_dolby"],
     cflags: [
         "-DSCOUT_C2_LOG_TAG=\"vendor.dolby.media.c2@1.0-service\"",
         "-DSCOUT_C2_STORE_HEADER=<codec2/hidl/1.0/ComponentStore.h>",
