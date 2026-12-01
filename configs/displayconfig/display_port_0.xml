@@ -12,7 +12,7 @@
          dumpsys display; system brightness is derived from this curve.
     -->
     <screenBrightnessMap>
-        <!-- Android requires the map to start at the minimum backlight (0.0). -->
+        <!-- The raw map must cover the configured minimum and maximum backlight. -->
         <point><value>0.0</value><nits>2.0</nits></point>
         <point><value>0.02362205</value><nits>3.0</nits></point>
         <point><value>0.10236221</value><nits>10.0</nits></point>
@@ -30,7 +30,6 @@
         <point><value>0.98818900</value><nits>1400.0</nits></point>
         <point><value>1.0</value><nits>1850.0</nits></point>
     </screenBrightnessMap>
-    <screenBrightnessDefault>0.39763778</screenBrightnessDefault>
 
     <!--
          Stock separates its 500 nit non-HBM range from extra brightness.
