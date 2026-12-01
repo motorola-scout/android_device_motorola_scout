@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<irq-device-map>
+    <device name="alarmtimer.0.auto">
+        <subsystem>Alarm</subsystem>
+    </device>
+    <device name="wlan0">
+        <subsystem>Wifi</subsystem>
+    </device>
+    <device name="DPMAIF_AP_RX0">
+        <subsystem>Cellular_data</subsystem>
+    </device>
+</irq-device-map>
