@@ -44,7 +44,11 @@ vendor.hw.fps.ident u:object_r:vendor_mot_fingerprint_prop:s0 exact
 vendor.ese. u:object_r:vendor_mot_secure_element_prop:s0 prefix
 vendor.nfc.fw_status u:object_r:vendor_mot_nfc_prop:s0 exact
 persist.vendor.nfc. u:object_r:vendor_mot_nfc_prop:s0 prefix
-vendor.boostfwk.scroll.duration.h u:object_r:vendor_scout_boostfwk_scroll_duration_prop:s0 exact
+vendor.boostfwk.scroll.duration.h u:object_r:vendor_scout_boostfwk_tuning_prop:s0 exact
+vendor.boostfwk.scroll.duration.v u:object_r:vendor_scout_boostfwk_tuning_prop:s0 exact
+vendor.boostfwk.sbb.touch.duration u:object_r:vendor_scout_boostfwk_tuning_prop:s0 exact
+vendor.boostfwk.scroll.floor u:object_r:vendor_scout_boostfwk_tuning_prop:s0 exact
+vendor.boostfwk.frame.decision u:object_r:vendor_scout_boostfwk_tuning_prop:s0 exact
 
 # vhw.xml exports (stock labels)
 ro.vendor.hw.sku_variant u:object_r:vendor_mot_hw_prop:s0 exact string

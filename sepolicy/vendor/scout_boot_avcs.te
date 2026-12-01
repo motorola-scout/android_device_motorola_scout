@@ -63,7 +63,6 @@ allow mtk_hal_camera persist_data_file:dir search;
 get_prop(mtk_hal_camera, camera_config_prop)
 allow mtk_hal_power gpu_device:dir search;
 allow mtk_hal_power dri_device:chr_file rw_file_perms;
-set_prop(mtk_hal_power, vendor_scout_boostfwk_scroll_duration_prop)
 
 type scout_frs_socket, file_type;
 allow init scout_frs_socket:sock_file { create setattr unlink };
@@ -73,7 +72,6 @@ unix_socket_connect(mtk_hal_power, scout_frs, thermal_core)
 get_prop(hal_sensors_default, boot_status_prop)
 get_prop(volte_rcs_ua, radio_control_prop)
 allowxperm hal_vibrator_default proc_tiktap_buf:file ioctl 0xff01;
-allowxperm mtk_hal_power dri_device:chr_file ioctl 0x64a0;
 allowxperm mtk_hal_nvramagent gsm0710muxd_device:chr_file ioctl 0x5401;
 allow vendor_init proc_dirty:file w_file_perms;
 
