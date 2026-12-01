@@ -6,7 +6,6 @@
 <resources>
     <!-- Stock panel brightness calibration (MotoFrameworkResOverlayDeviceConfigScout). -->
     <item name="config_screenBrightnessDimFloat" type="dimen" format="float">0.0334049</item>
-    <item name="config_screenBrightnessDozeFloat" type="dimen" format="float">0.5</item>
     <item name="config_screenBrightnessSettingDefaultFloat" type="dimen" format="float">0.38188976</item>
     <item name="config_screenBrightnessSettingMinimumFloat" type="dimen" format="float">0.033404917</item>
     <!-- DisplayDeviceConfig falls back to both legacy integers if either bound is unset. -->
