@@ -1,0 +1,60 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_defaults {
+    name: "scout_codec2_service_defaults",
+    vendor: true,
+    relative_install_path: "hw",
+    srcs: ["service.cpp"],
+    shared_libs: [
+        "android.hardware.media.c2@1.0",
+        "android.hardware.media.c2@1.1",
+        "android.hardware.media.c2@1.2",
+        "libavservices_minijail",
+        "libbase",
+        "libbinder",
+        "libcodec2",
+        "libcodec2_hidl@1.0",
+        "libcodec2_hidl@1.1",
+        "libcodec2_hidl@1.2",
+        "libcodec2_vndk",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+    cflags: ["-Wall", "-Werror"],
+}
+
+// Replaces the stock /vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b.
+cc_binary {
+    name: "android.hardware.media.c2@1.2-mediatek-64b",
+    defaults: ["scout_codec2_service_defaults"],
+    compile_multilib: "64",
+    shared_libs: ["libcodec2_mtk_c2store"],
+    cflags: [
+        "-DSCOUT_C2_LOG_TAG=\"android.hardware.media.c2@1.2-mediatek\"",
+        "-DSCOUT_C2_STORE_HEADER=<codec2/hidl/1.2/ComponentStore.h>",
+        "-DSCOUT_C2_HIDL_VERSION=V1_2",
+        "-DSCOUT_C2_STORE_FACTORY=GetCodec2MtkComponentStore",
+        "-DSCOUT_C2_INSTANCE=\"default\"",
+        "-DSCOUT_C2_SECCOMP_BASE=\"/vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy\"",
+        "-DSCOUT_C2_SECCOMP_EXT=\"/vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-extended-seccomp-policy\"",
+    ],
+}
+
+// Replaces the stock /vendor/bin/hw/vendor.dolby.media.c2@1.0-service (no minijail, like stock).
+cc_binary {
+    name: "vendor.dolby.media.c2@1.0-service",
+    defaults: ["scout_codec2_service_defaults"],
+    compile_multilib: "64",
+    shared_libs: ["libcodec2_store_dolby"],
+    cflags: [
+        "-DSCOUT_C2_LOG_TAG=\"vendor.dolby.media.c2@1.0-service\"",
+        "-DSCOUT_C2_STORE_HEADER=<codec2/hidl/1.0/ComponentStore.h>",
+        "-DSCOUT_C2_HIDL_VERSION=V1_0",
+        "-DSCOUT_C2_STORE_FACTORY=GetCodec2DolbyComponentStore",
+        "-DSCOUT_C2_INSTANCE=\"default9\"",
+    ],
+}

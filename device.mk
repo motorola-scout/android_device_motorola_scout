@@ -288,3 +288,8 @@ include $(DEVICE_PATH)/gapps.mk
 endif
 
 $(call inherit-product, vendor/motorola/scout/scout-vendor.mk)
+
+# Codec2 HIDL services rebuilt against the Android 17 wrappers (see codec2/service.cpp)
+PRODUCT_PACKAGES += \
+    android.hardware.media.c2@1.2-mediatek-64b \
+    vendor.dolby.media.c2@1.0-service
