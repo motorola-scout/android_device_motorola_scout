@@ -43,8 +43,9 @@ persist.bluetooth.a2dp_offload.coex_buf_count=5
 # Preserve the stereo software A2DP spatializer and Dolby head tracking on headphones.
 bluetooth.a2dp_offload.speakers_only=true
 
-# AOSP spatializer prediction. The stereo Dolby forwarder uses raw type-37 pose.
-audio.spatializer.prediction_duration_ms=240
+# AOSP spatializer prediction, tuned 2026-12-02 for AAC with Moto Buds+ low-latency mode
+# (~140 ms spatial write-to-ear). The stereo Dolby forwarder uses raw type-37 pose.
+audio.spatializer.prediction_duration_ms=150
 
 # Wake the stereo Dolby pose worker when a fresh sample arrives.
 sys.audio.dap_pose_event_driven=true

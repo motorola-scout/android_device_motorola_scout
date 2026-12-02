@@ -1,5 +1,7 @@
 # Moto Buds+ head tracking on Scout
 
+> **Update 2026-12-02:** with Bluetooth patches 0001–0003, the earbuds' `01 01` mode and 5.1 content, head tracking works end to end. [headtracking-activation.md](headtracking-activation.md) covers the activation and retention quirks. The rest of this page is the original discovery investigation.
+
 ## Result
 
 The running LineageOS 24.0 build (2026-11-30, Android 17, SDK 37) opens its A2DP spatializer output for the Moto Buds+. The first observed failure is **tracker discovery, before SensorService and AudioService can receive a pose**. With the Buds+ active, Bluetooth's HID Host device list was empty and there were no hidraw nodes or type-37 sensors. AudioService repeatedly selected head sensor `-1`. This reproduced on software A2DP with LHDCv5 and AAC. A later classic SDP refresh discovered HID UUID `00001124-0000-1000-8000-00805f9b34fb` and set HID Host policy to allowed, but the profile stayed disconnected on the already-active A2DP link. On reconnect, the native HID Host sent an SDP Service Search for `0x1124` and the earbuds returned zero records. The same earbuds returned their HID record and a 172-byte sensor report descriptor in an SDP Service Search Attribute response to the broader L2CAP query. This request-dependent SDP response is the confirmed native blocker. Two Bluetooth patches address the late connection and the empty search. Sensor registration and rendering still need a patched build.
