@@ -18,4 +18,14 @@
     <dimen name="status_bar_mobile_container_height_updated">14sp</dimen>
     <dimen name="status_bar_wifi_signal_height_updated">14sp</dimen>
     <dimen name="status_bar_mobile_type_size_updated">14sp</dimen>
+
+    <!-- AOD burn-in protection as on stock (MotoBurnInController): the panel only lights rows
+         ~0-1416 in AOD, stock keeps content inside 101-1410 and moves it 4 px per minute up,
+         down and back, with a random 4 px horizontal step. The charging text sits below the
+         swept area, at the bottom of the window. -->
+    <dimen name="aod_burn_in_sweep_top">101px</dimen>
+    <dimen name="aod_burn_in_sweep_bottom">1290px</dimen>
+    <dimen name="aod_burn_in_sweep_step">4px</dimen>
+    <dimen name="aod_burn_in_sweep_x">4px</dimen>
+    <dimen name="aod_indication_bottom">1360px</dimen>
 </resources>

@@ -5,8 +5,11 @@
 -->
 <resources>
     <bool name="doze_display_state_supported">true</bool>
-    <!-- Keep AOD in DOZE. The CSOT panel can blank during the DOZE_SUSPEND hand-off. -->
-    <bool name="doze_suspend_display_state_supported">false</bool>
+    <!-- DOZE_SUSPEND works with SurfaceFlinger passing through DOZE first
+         (debug.sf.force_set_doze_before_suspend) and DozeUi holding a draw wake lock per tick. -->
+    <bool name="doze_suspend_display_state_supported">true</bool>
+    <!-- The panel only lights rows ~0-1416 in AOD; the large clock does not fit there. -->
+    <bool name="config_aodSmallClock">true</bool>
     <!-- optical UDFPS: illuminate through Moto IDisplayPanel.setMode(HIGH_BRIGHT_FOD) -->
     <bool name="config_udfpsMotoPanelMode">true</bool>
     <bool name="config_udfpsFrameworkDimming">false</bool>
