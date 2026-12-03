@@ -17,3 +17,6 @@ camera.mot.is.logical.request u:object_r:exported_system_prop:s0 exact string
 
 # Dolby DAX state (stock: system_ext private mot_audio_dolby_prop)
 persist.audio.dolby.            u:object_r:mot_audio_dolby_prop:s0
+
+# Dolby app profile mirrored for Dolby decoders
+sys.audio.dolby.dax_profile u:object_r:scout_dolby_profile_prop:s0 exact int

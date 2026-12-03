@@ -1,0 +1,4 @@
+set_prop(audioserver, scout_dolby_profile_prop)
+# MediaCodec (CCodec) runs in app processes and in mediaserver (MediaPlayer).
+get_prop(appdomain, scout_dolby_profile_prop)
+get_prop(mediaserver, scout_dolby_profile_prop)

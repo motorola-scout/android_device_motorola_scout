@@ -1,0 +1,2 @@
+# AudioFlinger publishes the Dolby app (DAX) profile; CCodec forwards it to the Dolby decoders.
+system_public_prop(scout_dolby_profile_prop)

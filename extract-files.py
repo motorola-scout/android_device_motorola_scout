@@ -56,6 +56,17 @@ blob_fixups: blob_fixups_user_type = {
         .patch_file('patches/dolby-headtracking/bluetooth_offload_audio_policy_configuration.xml.patch'),
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .patch_file('patches/dolby-headtracking/hals.conf.patch'),
+    # Dolby decoders: nothing on stock or Lineage sets the dolby.profile-index Codec2 param, so the
+    # in-decoder DAP always ran profile 0 (Dynamic). Default it to 1 (Movie) instead of -1:
+    # 'movn w8, #0' -> 'mov w8, #1' in the param default, matched with unique surrounding code.
+    'vendor/lib64/libcodec2_soft_ddpdec.so': blob_fixup()
+        .binary_regex_replace(
+            bytes.fromhex('0abe059488f6ff9000a947fd08008012f40300aaa0831bf8'),
+            bytes.fromhex('0abe059488f6ff9000a947fd28008052f40300aaa0831bf8')),
+    'vendor/lib64/libcodec2_soft_ac4dec.so': blob_fixup()
+        .binary_regex_replace(
+            bytes.fromhex('42920594e8f5fff0004143fd08008012f40300aaa0831bf8'),
+            bytes.fromhex('42920594e8f5fff0004143fd28008052f40300aaa0831bf8')),
     # camera.common V2 is an unfrozen development version in source; V1 is the frozen one (as lyriq)
     'vendor/lib64/mt6878/libmtkcam_hal_aidl_common.so': blob_fixup()
         .replace_needed('android.hardware.camera.common-V2-ndk.so', 'android.hardware.camera.common-V1-ndk.so'),
