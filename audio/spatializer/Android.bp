@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: Apache-2.0
+
+python_binary_host {
+    name: "scout_embed_hrtf",
+    main: "embed_hrtf.py",
+    srcs: ["embed_hrtf.py"],
+}
+
+genrule {
+    name: "scout_hrtf_header",
+    tools: ["scout_embed_hrtf"],
+    srcs: ["kemar_hrtf.bin"],
+    out: ["kemar_hrtf.h"],
+    cmd: "$(location scout_embed_hrtf) $(in) $(out)",
+}
+
+cc_library_shared {
+    name: "libscoutspatializer",
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "soundfx",
+    srcs: ["binaural.c", "effect.c"],
+    generated_headers: ["scout_hrtf_header"],
+    header_libs: ["libhardware_headers", "libaudio_system_headers"],
+    shared_libs: ["libm"],
+    cflags: ["-Wall", "-Wextra", "-Werror", "-fvisibility=hidden", "-O3"],
+}
