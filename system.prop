@@ -49,3 +49,8 @@ audio.spatializer.prediction_duration_ms=150
 
 # Wake the stereo Dolby pose worker when a fresh sample arrives.
 sys.audio.dap_pose_event_driven=true
+
+# Brightness slider: the brightness value is the panel backlight level (config_screenBrightnessBacklight),
+# which is already perceptual (3 nits at 7/255, 105 at 90, 1850 at 255). AOSP's HLG slider curve on
+# top of it put the bottom half of the slider between ~3 and ~10 nits. Map the slider linearly.
+sys.brightness.disable_gamma_conversion=true
