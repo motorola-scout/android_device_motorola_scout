@@ -2,6 +2,73 @@
 # sys.usb.configfs=2, but the Motorola USB rc uses configfs mode 1, so IUsbGadget/default
 # never registered and system_server/usbd blocked in waitForService (no boot_completed).
 # Stock also runs its gadget HAL unconditionally (class hal) next to the Motorola rc.
+#
+# The source-built USB and gadget HAL rcs carry no permissions; stock's do (on boot, below).
+# Without them the gadget HAL (user system) cannot unbind UDC ("Gadget cannot be pulled down"),
+# so MTP/PTP/tethering never switch on, and the USB HAL cannot change Type-C roles.
+on boot
+    chown system system /sys/class/typec/port0/power_role
+    chown system system /sys/class/typec/port0/data_role
+    chown system system /sys/class/typec/port0/port_type
+    chmod 664 /sys/class/typec/port0/power_role
+    chmod 664 /sys/class/typec/port0/data_role
+    chmod 664 /sys/class/typec/port0/port_type
+    chown root system /config/usb_gadget/
+    chown root system /config/usb_gadget/g1
+    chown root system /config/usb_gadget/g1/UDC
+    chmod 664 /config/usb_gadget/g1/UDC
+    chown system system /sys/devices/platform/charger/enable_power_path
+    chown system system /sys/devices/platform/extcon-usb/vbus_limit_cur
+    chown system system /sys/devices/platform/soc/${sys.usb.controller}/mode
+    chown root system /sys/class/udc/${sys.usb.controller}/current_speed
+    chown root system /sys/class/udc/${sys.usb.controller}/soft_connect
+    chmod 444 /sys/class/udc/${sys.usb.controller}/current_speed
+    chmod 220 /sys/class/udc/${sys.usb.controller}/soft_connect
+    # The source gadget HAL (libpixelusb) writes the configfs gadget itself, as user system.
+    # The Motorola/MTK rcs create it as root, so hand the nodes it writes to system.
+    chown system system /config/usb_gadget/g1/bDeviceClass
+    chown system system /config/usb_gadget/g1/bDeviceProtocol
+    chown system system /config/usb_gadget/g1/bDeviceSubClass
+    chown system system /config/usb_gadget/g1/bMaxPacketSize0
+    chown system system /config/usb_gadget/g1/bcdDevice
+    chown system system /config/usb_gadget/g1/bcdUSB
+    chown system system /config/usb_gadget/g1/idProduct
+    chown system system /config/usb_gadget/g1/idVendor
+    chown system system /config/usb_gadget/g1/max_speed
+    chown system system /config/usb_gadget/g1/configs
+    chown system system /config/usb_gadget/g1/configs/b.1
+    chown system system /config/usb_gadget/g1/configs/b.1/MaxPower
+    chown system system /config/usb_gadget/g1/configs/b.1/bmAttributes
+    chown system system /config/usb_gadget/g1/configs/b.1/strings
+    chown system system /config/usb_gadget/g1/configs/b.1/strings/0x409
+    chown system system /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration
+    chown system system /config/usb_gadget/g1/functions
+    chown system system /config/usb_gadget/g1/functions/accessory.gs2
+    chown system system /config/usb_gadget/g1/functions/audio_source.gs3
+    chown system system /config/usb_gadget/g1/functions/ffs.adb
+    chown system system /config/usb_gadget/g1/functions/ffs.mtp
+    chown system system /config/usb_gadget/g1/functions/ffs.ptp
+    chown system system /config/usb_gadget/g1/functions/midi.gs5
+    chown system system /config/usb_gadget/g1/functions/mtk_rndis.gs4
+    chown system system /config/usb_gadget/g1/functions/ncm.gs9
+    chown system system /config/usb_gadget/g1/functions/uvc.0
+    chown system system /config/usb_gadget/g1/os_desc
+    chown system system /config/usb_gadget/g1/os_desc/b_vendor_code
+    chown system system /config/usb_gadget/g1/os_desc/qw_sign
+    chown system system /config/usb_gadget/g1/os_desc/use
+    chown system system /config/usb_gadget/g1/strings
+    chown system system /config/usb_gadget/g1/strings/0x409
+    chown system system /config/usb_gadget/g1/strings/0x409/manufacturer
+    chown system system /config/usb_gadget/g1/strings/0x409/product
+    chown system system /config/usb_gadget/g1/strings/0x409/serialnumber
+
+# Boot stays in configfs mode 1 (init links adb, as stock), so early adb is unchanged. Once
+# the framework is up, hand the gadget to the HAL (mode 2, as on Pixel): in mode 1 init's
+# sys.usb.ffs.ready triggers re-link f1 and re-bind UDC behind the HAL's back, and the
+# MTP/PTP/tethering switch fails. Charger mode never reaches boot_completed.
+on property:sys.boot_completed=1 && property:ro.boot.mode=normal
+    setprop sys.usb.configfs 2
+
 service vendor.usb-gadget-hal /vendor/bin/hw/android.hardware.usb.gadget-service.mediatek
     override
     class hal
