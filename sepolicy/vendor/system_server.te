@@ -1,0 +1,3 @@
+# AudioService reads bluetooth.a2dp_offload.speakers_only to keep headphones on the software
+# A2DP path (spatializer, head tracking) while loudspeakers use hardware offload.
+get_prop(system_server, bluetooth_a2dp_offload_prop)
