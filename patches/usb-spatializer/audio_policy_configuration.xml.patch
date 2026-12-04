@@ -1,0 +1,24 @@
+--- a/audio_policy_configuration.xml
++++ b/audio_policy_configuration.xml
+@@ -56,6 +56,9 @@
+             </attachedDevices>
+             <defaultOutputDevice>Speaker</defaultOutputDevice>
+             <mixPorts>
++                <mixPort name="scout usb spatializer" role="source" flags="AUDIO_OUTPUT_FLAG_SPATIALIZER AUDIO_OUTPUT_FLAG_DEEP_BUFFER">
++                    <profile name="" format="AUDIO_FORMAT_PCM_32_BIT" samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
++                </mixPort>
+                 <mixPort name="primary output" role="source" flags="AUDIO_OUTPUT_FLAG_PRIMARY">
+                     <profile name="" format="AUDIO_FORMAT_PCM_32_BIT"
+                              samplingRates="44100 48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+@@ -288,9 +291,9 @@
+                 <route type="mix" sink="Wired Headphones"
+                        sources="primary output,deep_buffer,mmap_no_irq_out,fast,compress_offload,FM Tuner In,voip_rx,Voice Call In"/>
+                 <route type="mix" sink="USB Device Out"
+-                       sources="primary output,deep_buffer,fast,compress_offload,FM Tuner In,voip_rx,Voice Call In,hifi_playback"/>
++                       sources="primary output,deep_buffer,fast,compress_offload,FM Tuner In,voip_rx,Voice Call In,hifi_playback,scout usb spatializer"/>
+                 <route type="mix" sink="USB Headset Out"
+-                       sources="primary output,deep_buffer,fast,compress_offload,FM Tuner In,voip_rx,Voice Call In,hifi_playback"/>
++                       sources="primary output,deep_buffer,fast,compress_offload,FM Tuner In,voip_rx,Voice Call In,hifi_playback,scout usb spatializer"/>
+                 <route type="mix" sink="BT SCO"
+                        sources="primary output,deep_buffer,fast,compress_offload,voip_rx,Voice Call In"/>
+                 <route type="mix" sink="BT SCO Headset"
