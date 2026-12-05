@@ -3,7 +3,7 @@ on post-fs-data
     mkdir /data/misc/scoutdrop/in 0700 wifi wifi
     mkdir /data/misc/scoutdrop/run 0700 wifi wifi
 
-service scoutdropd /system_ext/bin/scoutdropd
+service scoutdropd /system_ext/bin/scoutdropd --config /system_ext/etc/scoutdrop/radio.toml --override /data/misc/scoutdrop/override.toml
     class late_start
     user wifi
     group wifi inet net_admin net_raw

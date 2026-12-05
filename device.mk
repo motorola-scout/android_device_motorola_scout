@@ -313,5 +313,6 @@ PRODUCT_PACKAGES += \
     ScoutDrop
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/init/scoutdrop.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/scoutdrop.rc \
-    $(DEVICE_PATH)/configs/scoutdrop/radio.toml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/scoutdrop/radio.toml
+    $(DEVICE_PATH)/configs/scoutdrop/radio.toml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/scoutdrop/radio.toml \
+    $(DEVICE_PATH)/configs/scoutdrop/drivers.toml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/scoutdrop/drivers.toml
 endif

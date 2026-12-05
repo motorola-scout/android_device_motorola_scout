@@ -3,6 +3,7 @@ standalone_freq = 5745
 awdl_mac = "2a:11:22:33:44:55"
 socket = "/dev/socket/scoutdrop"
 state_dir = "/data/misc/scoutdrop"
+quirks_path = "/system_ext/etc/scoutdrop/drivers.toml"
 station = "wlan0"
 allow_untested = true
 tx_rate = "mcs7-sgi"
