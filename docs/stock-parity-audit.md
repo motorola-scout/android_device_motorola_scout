@@ -1,6 +1,6 @@
 # Stock parity audit — Motorola Edge 60 Fusion (scout)
 
-Stock source: A171VCH.41-15, SKU XT2503-2 / `ro.boot.hardware.sku=d`, India/RETIN. Live comparison device: ZN4223RWL5, running the existing LineageOS 24.0 build. The live device was read only. The changes below are source-tree changes and are not present on the live build until it is rebuilt and flashed.
+Stock source: A171VCH.41-15, SKU XT2503-2 / `ro.boot.hardware.sku=d`, India/RETIN. Live comparison device: <serial>, running the existing LineageOS 24.0 build. The live device was read only. The changes below are source-tree changes and are not present on the live build until it is rebuilt and flashed.
 
 ## Prioritized findings
 

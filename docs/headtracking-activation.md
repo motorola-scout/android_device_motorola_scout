@@ -175,7 +175,7 @@ If the sensor is listed but no events arrive during 5.1 playback, do the case po
 ## Diagnostics
 
 ```sh
-A="adb -s ZN4223RWL5"
+A="adb -s <serial>"
 # HID link and policy
 $A shell 'dumpsys bluetooth_manager | grep -E "HIDH_DEV|HID_HOST policy"'
 # sensor present, who enabled it, last events

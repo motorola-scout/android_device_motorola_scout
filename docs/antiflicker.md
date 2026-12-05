@@ -30,7 +30,7 @@ git -C lineage-sdk am ../device/motorola/scout/patches/lineage-sdk/0001-LiveDisp
 
 ## Verification
 
-On `ZN4223RWL5` under enforcing SELinux, the Motorola HAL ran in `hal_moto_panel_default` and its service label was `hal_moto_panel_aidl_service`. The stock HAL returned a successful AIDL status and integer result `0` for both commands. Logcat recorded `DC mode = OFF` then `DC mode = ON`. The status node went `1 → 0 → 1`. After the display later entered doze, the node read `0` and remained there on wake until the ON command was sent while awake. The phone stayed on its current ROM throughout.
+On `<serial>` under enforcing SELinux, the Motorola HAL ran in `hal_moto_panel_default` and its service label was `hal_moto_panel_aidl_service`. The stock HAL returned a successful AIDL status and integer result `0` for both commands. Logcat recorded `DC mode = OFF` then `DC mode = ON`. The status node went `1 → 0 → 1`. After the display later entered doze, the node read `0` and remained there on wake until the ON command was sent while awake. The phone stayed on its current ROM throughout.
 
 Both C++ files passed a host syntax check against headers generated from LineageOS 24.0's v1 AIDL. The VINTF instance matched both the upstream and installed framework matrices. The SDK patch applied to the upstream checkout, and a make check accepted the patched SDK and rejected the original lookup. A full Android build and on-device verification of the new daemon remain pending.
 

@@ -51,11 +51,11 @@ Android 17 `frameworks/base/core/res/res/values/config.xml` defines `config_spat
 2. In the Buds+ Bluetooth device details enable **Spatial Audio**. Play a known local 48 kHz 5.1 clip with a front-centre stem. In the same details enable **Head tracking** if Android exposes it. Run the following from the workspace with the clip playing, then again after rotating the buds.
 
    ```sh
-   ANDROID_SERIAL=ZN4223RWL5 device_motorola_scout/tools/check-bluetooth-headtracking.sh
-   adb -s ZN4223RWL5 shell dumpsys sensorservice
-   adb -s ZN4223RWL5 shell dumpsys audio
-   adb -s ZN4223RWL5 shell dumpsys media.audio_policy
-   adb -s ZN4223RWL5 shell dumpsys media.audio_flinger
+   ANDROID_SERIAL=<serial> device_motorola_scout/tools/check-bluetooth-headtracking.sh
+   adb -s <serial> shell dumpsys sensorservice
+   adb -s <serial> shell dumpsys audio
+   adb -s <serial> shell dumpsys media.audio_policy
+   adb -s <serial> shell dumpsys media.audio_flinger
    ```
 
 3. Verify a type-37 tracker appears on connection and disappears on disconnect. Confirm that its UUID belongs to the routed device, the selected handle is valid, and `headtracker available:true` and actual relative-world mode appear with tracking enabled. For the stereo software-A2DP Dolby path, verify `start_0x200` and `rotation_0x203` increase. Watch for a stop on pause, disconnect or disable, and check the active effect chain and SELinux logs. Use the policy/pose dump to verify the receiver for 5.1 separately.
