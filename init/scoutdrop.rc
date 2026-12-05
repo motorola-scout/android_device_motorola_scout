@@ -1,0 +1,16 @@
+on post-fs-data
+    mkdir /data/vendor/scoutdrop 0700 wifi wifi
+    mkdir /data/vendor/scoutdrop/in 0700 wifi wifi
+    mkdir /data/vendor/scoutdrop/run 0700 wifi wifi
+
+service scoutdropd /vendor/bin/scoutdropd
+    class late_start
+    user wifi
+    group wifi inet net_admin net_raw
+    capabilities NET_ADMIN NET_RAW
+    socket scoutdrop stream 0660 wifi vendor_scoutdrop
+    task_profiles ServiceCapacityLow
+    setenv HOME /data/vendor/scoutdrop
+    setenv TMPDIR /data/vendor/scoutdrop
+    setenv PATH /vendor/bin/scoutdrop:/vendor/bin:/system/bin
+

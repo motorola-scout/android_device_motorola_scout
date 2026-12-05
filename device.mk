@@ -298,3 +298,20 @@ $(call inherit-product, vendor/motorola/scout/scout-vendor.mk)
 PRODUCT_PACKAGES += \
     android.hardware.media.c2@1.2-mediatek-64b \
     vendor.dolby.media.c2@1.0-service
+
+# Select before product/board configuration is evaluated (for example in the
+# product makefile or build environment); disabled builds retain stock contents.
+SCOUT_SCOUTDROP ?= false
+ifeq ($(SCOUT_SCOUTDROP),true)
+PRODUCT_PACKAGES += \
+    scoutdropd \
+    scoutdrop_cli \
+    scoutdrop_owlyd \
+    scoutdrop_owly \
+    scoutdrop_iw \
+    scoutdrop_awdl_probe \
+    ScoutDrop
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/init/scoutdrop.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/scoutdrop.rc \
+    $(DEVICE_PATH)/configs/scoutdrop/radio.toml:$(TARGET_COPY_OUT_VENDOR)/etc/scoutdrop/radio.toml
+endif

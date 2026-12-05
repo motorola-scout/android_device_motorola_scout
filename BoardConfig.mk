@@ -76,7 +76,12 @@ BOARD_RECOVERY_KERNEL_MODULES_LOAD_scout-touch := $(scout_touch_load)
 BOARD_RECOVERY_KERNEL_MODULES_scout-touch := $(addprefix $(SCOUT_KERNEL_PATH)/modules/vendor_dlkm/,$(scout_touch_load))
 
 # Second-stage modules: ship stock vendor_dlkm / system_dlkm images unchanged
+SCOUT_SCOUTDROP ?= false
+ifeq ($(SCOUT_SCOUTDROP),true)
+BOARD_PREBUILT_VENDOR_DLKMIMAGE := vendor/motorola/scout/scoutdrop/vendor_dlkm.img
+else
 BOARD_PREBUILT_VENDOR_DLKMIMAGE := $(SCOUT_KERNEL_PATH)/vendor_dlkm.img
+endif
 BOARD_PREBUILT_SYSTEM_DLKMIMAGE := $(SCOUT_KERNEL_PATH)/system_dlkm.img
 
 # A/B & Virtual A/B
@@ -133,6 +138,9 @@ TARGET_COPY_OUT_SYSTEM_DLKM := system_dlkm
 
 # Filesystem config (vendor AIDs from stock /vendor/etc/group)
 TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
+ifeq ($(SCOUT_SCOUTDROP),true)
+TARGET_FS_CONFIG_GEN += $(DEVICE_PATH)/configs/scoutdrop/config.fs
+endif
 
 # Recovery (lives in vendor_boot, recovery ramdisk fragment like stock)
 BOARD_INCLUDE_RECOVERY_RAMDISK_IN_VENDOR_BOOT := true
@@ -189,6 +197,9 @@ TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
 # SELinux (MediaTek vendor policy shared with other Lineage MTK devices)
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+ifeq ($(SCOUT_SCOUTDROP),true)
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/scoutdrop
+endif
 # Moto Camera 5 runs in the stock moto_camera_app domain (product policy)
 PRODUCT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/product/public
 PRODUCT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/product/private

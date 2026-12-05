@@ -1,0 +1,39 @@
+type scoutdropd, domain;
+type scoutdropd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(scoutdropd)
+net_domain(scoutdropd)
+
+type scoutdrop_data_file, file_type, data_file_type;
+type scoutdrop_socket, file_type;
+type sysfs_scoutdrop, fs_type, sysfs_type;
+
+allow scoutdropd self:capability { net_admin net_raw };
+allow scoutdropd self:netlink_generic_socket create_socket_perms_no_ioctl;
+allow scoutdropd self:netlink_route_socket { create_socket_perms_no_ioctl nlmsg_write };
+allow scoutdropd self:packet_socket create_socket_perms_no_ioctl;
+allow scoutdropd self:unix_stream_socket create_stream_socket_perms;
+allow scoutdropd self:tcp_socket create_stream_socket_perms;
+allow scoutdropd self:udp_socket create_socket_perms_no_ioctl;
+allow scoutdropd tun_device:chr_file rw_file_perms;
+allowxperm scoutdropd tun_device:chr_file ioctl { TUNSETIFF TUNSETOFFLOAD };
+allow scoutdropd scoutdrop_data_file:dir create_dir_perms;
+allow scoutdropd scoutdrop_data_file:file create_file_perms;
+allow scoutdropd scoutdrop_data_file:sock_file create_file_perms;
+allow scoutdropd scoutdropd_exec:file { execute execute_no_trans read open getattr map };
+allow scoutdropd system_file:file { execute execute_no_trans read open getattr map };
+allow scoutdropd sysfs_scoutdrop:file r_file_perms;
+allow scoutdropd sysfs:dir r_dir_perms;
+allow scoutdropd sysfs:file r_file_perms;
+allow scoutdropd proc_net:file r_file_perms;
+
+# init owns the listening socket and hands its descriptor to the service.
+allow init scoutdrop_socket:sock_file { create setattr unlink };
+
+# Android 17 target SDK 37 platform-signed app; DAC and SO_PEERCRED gate clients.
+allow platform_app scoutdrop_socket:sock_file write;
+allow platform_app scoutdropd:unix_stream_socket connectto;
+
+# SCM_RIGHTS: use app-opened files for send and MediaStore fetch; never open
+# app paths. See system/sepolicy/private/domain.te full Treble neverallow.
+allow scoutdropd platform_app:fd use;
+allow scoutdropd { app_data_file privapp_data_file media_rw_data_file fuse sdcardfs }:file { read write getattr };

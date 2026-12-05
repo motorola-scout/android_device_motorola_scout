@@ -1,0 +1,16 @@
+mode = "auto"
+standalone_freq = 5745
+awdl_mac = "2a:11:22:33:44:55"
+socket = "/dev/socket/scoutdrop"
+state_dir = "/data/vendor/scoutdrop"
+station = "wlan0"
+allow_untested = true
+tx_rate = "mcs7-sgi"
+tx_air_ahead_us = 0
+
+[paths]
+iw = "/vendor/bin/scoutdrop/iw"
+awdl_probe = "/vendor/bin/scoutdrop/awdl_probe"
+ip = "/system/bin/ip"
+owly = "/vendor/bin/scoutdrop/owly"
+owlyd = "/vendor/bin/scoutdrop/owlyd"

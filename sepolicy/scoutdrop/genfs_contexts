@@ -1,0 +1,2 @@
+genfscon sysfs /module/wlan_drv_gen4m_6878/parameters/awdl_version u:object_r:sysfs_scoutdrop:s0
+genfscon sysfs /module/wlan_drv_gen4m_6878/parameters/awdl_stats u:object_r:sysfs_scoutdrop:s0
