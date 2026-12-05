@@ -28,6 +28,9 @@ on post-fs-data
 
 on property:sys.boot_completed=1
     write /proc/sys/kernel/sched_migration_cost_ns 200000
+    # AOSP atrace.rc turns schedstats on for every boot; it costs a little on every context switch
+    # and is only needed for sched_blocked_reason in traces. Switch it on by hand when tracing.
+    write /proc/sys/kernel/sched_schedstats 0
     # restore boot perf. tune
     write /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq 0
     write /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq 0

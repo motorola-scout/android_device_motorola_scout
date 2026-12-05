@@ -327,7 +327,7 @@ on moto-boot-completed-fs-tune
     write /sys/block/${dev.mnt.dev.product}/queue/read_ahead_kb 512
     write /sys/block/${dev.mnt.dev.vendor}/queue/read_ahead_kb 512
     write /sys/block/${dev.mnt.dev.vendor_dlkm}/queue/read_ahead_kb 512
-    write /sys/block/${dev.mnt.dev.data}/queue/read_ahead_kb 512
+    write /sys/block/${dev.mnt.dev.data}/queue/read_ahead_kb 128
 
 on early-init && property:ro.vendor.build.motfactory=1
     setprop vendor.debug.hwc.plat_switch 0x13019
