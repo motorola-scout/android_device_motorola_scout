@@ -198,7 +198,7 @@ TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 ifeq ($(SCOUT_SCOUTDROP),true)
-BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/scoutdrop
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/scoutdrop/private
 endif
 # Moto Camera 5 runs in the stock moto_camera_app domain (product policy)
 PRODUCT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/product/public

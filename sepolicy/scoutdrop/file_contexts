@@ -1,4 +1,0 @@
-/vendor/bin/scoutdropd u:object_r:scoutdropd_exec:s0
-/vendor/bin/scoutdrop/(owlyd|owly|iw|awdl_probe) u:object_r:scoutdropd_exec:s0
-/data/vendor/scoutdrop(/.*)? u:object_r:scoutdrop_data_file:s0
-/dev/socket/scoutdrop u:object_r:scoutdrop_socket:s0

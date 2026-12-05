@@ -1,10 +1,10 @@
-type scoutdropd, domain;
-type scoutdropd_exec, exec_type, vendor_file_type, file_type;
+type scoutdropd, domain, coredomain;
+type scoutdropd_exec, exec_type, system_file_type, file_type;
 init_daemon_domain(scoutdropd)
 net_domain(scoutdropd)
 
-type scoutdrop_data_file, file_type, data_file_type;
-type scoutdrop_socket, file_type;
+type scoutdrop_data_file, file_type, data_file_type, core_data_file_type;
+type scoutdrop_socket, file_type, coredomain_socket;
 type sysfs_scoutdrop, fs_type, sysfs_type;
 
 allow scoutdropd self:capability { net_admin net_raw };
@@ -23,7 +23,6 @@ allow scoutdropd scoutdropd_exec:file { execute execute_no_trans read open getat
 allow scoutdropd system_file:file { execute execute_no_trans read open getattr map };
 allow scoutdropd sysfs_scoutdrop:file r_file_perms;
 allow scoutdropd sysfs:dir r_dir_perms;
-allow scoutdropd sysfs:file r_file_perms;
 allow scoutdropd proc_net:file r_file_perms;
 
 # init owns the listening socket and hands its descriptor to the service.
@@ -34,6 +33,6 @@ allow platform_app scoutdrop_socket:sock_file write;
 allow platform_app scoutdropd:unix_stream_socket connectto;
 
 # SCM_RIGHTS: use app-opened files for send and MediaStore fetch; never open
-# app paths. See system/sepolicy/private/domain.te full Treble neverallow.
+# app paths. Other FD owner domains may need separate, justified fd use rules.
 allow scoutdropd platform_app:fd use;
 allow scoutdropd { app_data_file privapp_data_file media_rw_data_file fuse sdcardfs }:file { read write getattr };
