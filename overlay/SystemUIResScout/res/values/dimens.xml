@@ -28,4 +28,9 @@
     <dimen name="aod_burn_in_sweep_step">4px</dimen>
     <dimen name="aod_burn_in_sweep_x">4px</dimen>
     <dimen name="aod_indication_bottom">1360px</dimen>
+
+    <!-- Lock screen status text (charging, hints) sits below the UDFPS icon; AOSP's 32dp bottom
+         margin leaves it touching the icon on this panel. 12dp keeps it clear of the gesture
+         handle and leaves a visible gap under the sensor. -->
+    <dimen name="keyguard_indication_margin_bottom">12dp</dimen>
 </resources>
