@@ -31,6 +31,10 @@ allow init scoutdrop_socket:sock_file { create setattr unlink };
 # Android 17 target SDK 37 platform-signed app; DAC and SO_PEERCRED gate clients.
 allow platform_app scoutdrop_socket:sock_file write;
 allow platform_app scoutdropd:unix_stream_socket connectto;
+# Apps run with per-user MLS categories (e.g. s0:c512,c768); the s0 socket and the
+# daemon must be trusted across categories or MLS constraints deny write/connectto/fd use.
+typeattribute scoutdrop_socket mlstrustedobject;
+typeattribute scoutdropd mlstrustedsubject;
 
 # SCM_RIGHTS: use app-opened files for send and MediaStore fetch; never open
 # app paths. Other FD owner domains may need separate, justified fd use rules.
