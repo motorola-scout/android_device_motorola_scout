@@ -116,6 +116,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/idc/fts_ts.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/fts_ts.idc
 
+# Wi-Fi driver config: stock values plus a quieter driver log level (no INFO class)
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/wifi/wifi.cfg:$(TARGET_COPY_OUT_VENDOR)/firmware/wifi.cfg
+
 PRODUCT_PACKAGES += \
     fstab.mt6878 \
     init.aee.rc \

@@ -53,10 +53,11 @@ service fuse_usbotg /system/bin/sdcard -u 1023 -g 1023 -w 1023 -d /mnt/media_rw/
     class late_start
     disabled
 
-# start mmstat
+# MediaTek mmstat walks every process plus meminfo/vmstat/buddyinfo once a second into a 16 KiB
+# trace buffer that only MTK's log tools read. Stock starts it here; scout keeps it off. To use it,
+# write 1 to the trace_mmstat *_switch parameters and enable the instance as stock did.
 on property:sys.boot_completed=1
-    mkdir /sys/kernel/tracing/instances/mmstat 711
-    write /sys/kernel/tracing/instances/mmstat/tracing_on 0
-    write /sys/kernel/tracing/instances/mmstat/buffer_size_kb 16
-    write /sys/kernel/tracing/instances/mmstat/events/mmstat/enable 1
-    write /sys/kernel/tracing/instances/mmstat/tracing_on 1
+    write /sys/module/trace_mmstat/parameters/proc_switch 0
+    write /sys/module/trace_mmstat/parameters/meminfo_switch 0
+    write /sys/module/trace_mmstat/parameters/vmstat_switch 0
+    write /sys/module/trace_mmstat/parameters/buddyinfo_switch 0
