@@ -6,7 +6,8 @@ on post-fs-data
 service scoutdropd /system_ext/bin/scoutdropd --config /system_ext/etc/scoutdrop/radio.toml --override /data/misc/scoutdrop/override.toml
     class late_start
     user wifi
-    group wifi inet net_admin net_raw
+    # vpn: /dev/tun is system:vpn 0660.
+    group wifi inet net_admin net_raw vpn
     capabilities NET_ADMIN NET_RAW
     socket scoutdrop stream 0660 wifi vendor_scoutdrop
     task_profiles ServiceCapacityLow

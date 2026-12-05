@@ -24,6 +24,15 @@ allow scoutdropd system_file:file { execute execute_no_trans read open getattr m
 allow scoutdropd sysfs_scoutdrop:file r_file_perms;
 allow scoutdropd sysfs:dir r_dir_perms;
 allow scoutdropd proc_net:file r_file_perms;
+# Owly sets awdl0's accept_dad and addr_gen_mode under /proc/sys/net/ipv6/conf.
+allow scoutdropd proc_net:file w_file_perms;
+allow scoutdropd proc_hostname:file r_file_perms;
+# Interface and phy lookups (/sys/class/net/*/ifindex, /sys/devices/virtual/ieee80211/phy*/index).
+r_dir_file(scoutdropd, sysfs_net)
+allow scoutdropd sysfs:file r_file_perms;
+allow scoutdropd self:tun_socket create;
+# ip(8) reads /proc/self/ns/net for its netns id; not needed for our commands.
+dontaudit scoutdropd unlabeled:file { read open };
 
 # init owns the listening socket and hands its descriptor to the service.
 allow init scoutdrop_socket:sock_file { create setattr unlink };
@@ -39,4 +48,6 @@ typeattribute scoutdropd mlstrustedsubject;
 # SCM_RIGHTS: use app-opened files for send and MediaStore fetch; never open
 # app paths. Other FD owner domains may need separate, justified fd use rules.
 allow scoutdropd platform_app:fd use;
+# MediaStore hands the app a descriptor owned by the media provider for received files.
+allow scoutdropd mediaprovider_app:fd use;
 allow scoutdropd { app_data_file privapp_data_file media_rw_data_file fuse sdcardfs }:file { read write getattr };
