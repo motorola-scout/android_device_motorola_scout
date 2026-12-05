@@ -29,7 +29,9 @@ allow scoutdropd proc_net:file w_file_perms;
 allow scoutdropd proc_hostname:file r_file_perms;
 # Interface and phy lookups (/sys/class/net/*/ifindex, /sys/devices/virtual/ieee80211/phy*/index).
 r_dir_file(scoutdropd, sysfs_net)
-allow scoutdropd sysfs:file r_file_perms;
+# Platform Wi-Fi attributes are plain sysfs (coredomain may not read it); owly uses netlink
+# instead and only probes these as a fallback.
+dontaudit scoutdropd sysfs:file r_file_perms;
 allow scoutdropd self:tun_socket create;
 # ip(8) reads /proc/self/ns/net for its netns id; not needed for our commands.
 dontaudit scoutdropd unlabeled:file { read open };
