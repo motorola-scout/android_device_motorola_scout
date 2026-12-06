@@ -11,12 +11,14 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from device makefile.
 $(call inherit-product, device/motorola/scout/device.mk)
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# Inherit some common PixelOS stuff (vendor/custom pulls in vendor/lineage).
+$(call inherit-product, vendor/custom/config/common_full_phone.mk)
 
 TARGET_BOOT_ANIMATION_RES := 1080
+# Panel is 1220x2712; PixelOS ships 1080 and 1440 boot animations, use 1080.
+TARGET_SCREEN_WIDTH := 1080
 
-PRODUCT_NAME := lineage_scout
+PRODUCT_NAME := custom_scout
 PRODUCT_DEVICE := scout
 PRODUCT_MANUFACTURER := motorola
 PRODUCT_BRAND := motorola
