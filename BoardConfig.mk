@@ -227,3 +227,6 @@ include vendor/motorola/scout/BoardConfigVendor.mk
 
 # Stock ELF blobs installed by copy rule (BT audio module renamed to the ro.hardware variant)
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+
+# Enable PixelOS first API level override for this API 35 launch device.
+SPOOF_FIRST_API_LEVEL_32 := true
